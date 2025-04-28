@@ -22,13 +22,13 @@ if err != nil {
 ```
 
 ## Prepared Statements
-Assume an empty table with the following layout:
+Assume an empty table named `square_num` with the following layout:
 ```
 +--------------+---------+------+-----+---------+-------+
 | Field        | Type    | Null | Key | Default | Extra |
 +--------------+---------+------+-----+---------+-------+
 | number       | int(11) | NO   | PRI | NULL    |       |
-| squareNumber | int(11) | NO   |     | NULL    |       |
+| square_number | int(11) | NO   |     | NULL    |       |
 +--------------+---------+------+-----+---------+-------+
 ```
 In this example we prepare two statements - one for inserting tuples (rows) and one to query.
@@ -50,14 +50,14 @@ func main() {
 	defer db.Close()
 
 	// Prepare statement for inserting data
-	stmtIns, err := db.Prepare("INSERT INTO squareNum VALUES( ?, ? )") // ? = placeholder
+	stmtIns, err := db.Prepare("INSERT INTO square_num VALUES( ?, ? )") // ? = placeholder
 	if err != nil {
 		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 	defer stmtIns.Close() // Close the statement when we leave main() / the program terminates
 
 	// Prepare statement for reading data
-	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
+	stmtOut, err := db.Prepare("SELECT square_number FROM square_num WHERE number = ?")
 	if err != nil {
 		panic(err.Error()) // proper error handling instead of panic in your app
 	}
@@ -78,14 +78,14 @@ func main() {
 	if err != nil {
 		panic(err.Error()) // proper error handling instead of panic in your app
 	}
-	fmt.Printf("The square number of 13 is: %d", squareNum)
+	fmt.Printf("The square number of 13 is: %d\n", squareNum)
 
 	// Query another number.. 1 maybe?
 	err = stmtOut.QueryRow(1).Scan(&squareNum) // WHERE number = 1
 	if err != nil {
 		panic(err.Error()) // proper error handling instead of panic in your app
 	}
-	fmt.Printf("The square number of 1 is: %d", squareNum)
+	fmt.Printf("The square number of 1 is: %d\n", squareNum)
 }
 ```
 
